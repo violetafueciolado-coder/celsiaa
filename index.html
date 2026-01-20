@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Celsia - Portal Unificado</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           ESTILOS (CORREGIDO MÓVIL)
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body {
+            width: 100%;
+            overflow-x: hidden; /* PREVIENE ESPACIO BLANCO LATERAL */
+        }
+
+        body.login-mode { 
+            font-family: 'Raleway', sans-serif; 
+            background-color: #fff; 
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+
+        #view-login { --celsia-orange: #FF7900; --sidebar-width: 65px; --header-height: 70px; --text-dark: #2D2D2D; --input-border: #DDDDDD; --input-bg: #FAFAFA; --btn-disabled-bg: #EEEEEE; --btn-disabled-text: #AAAAAA; --btn-quick-bg: #BDBDBD; --btn-black: #000000; width: 100%; display: flex; }
+
+        .sidebar-login { width: 65px; background: #fff; height: calc(100vh - 70px); position: fixed; left: 0; top: 70px; border-right: 1px solid #eee; display: flex; flex-direction: column; align-items: center; padding-top: 20px; z-index: 1000; }
+        .sidebar-icon-login { font-size: 1.2rem; color: #FF7900; margin-bottom: 25px; cursor: pointer; width: 100%; text-align: center; position: relative; }
+        .sidebar-icon-login.active::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 20px; width: 3px; background: #FF7900; }
+        
+        .top-header-login { background-color: #FF7900; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; color: white; position: fixed; top: 0; left: 0; z-index: 2000; width: 100%; }
+        .header-logo-login { display: flex; align-items: center; gap: 10px; }
+        .logo-title-login { font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
+        .logo-tagline-login { font-size: 0.65rem; font-weight: 300; display: block; }
+        .header-nav-login { display: flex; align-items: center; font-size: 0.85rem; font-weight: 500; }
+        .nav-item-login { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 0 15px; }
+        .nav-divider-login { height: 20px; width: 1px; background-color: rgba(255,255,255,0.4); }
+        
+        .main-wrapper-login { width: 100%; display: flex; flex-direction: column; margin-top: 0px; }
+        .hero-container-login { position: relative; height: calc(100vh - 70px); margin-left: 65px; background: linear-gradient(to bottom, #FF7900 55%, white 55%); overflow: hidden; }
+        .content-grid-login { width: 100%; max-width: 1800px; height: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; }
+        
+        .left-text-login { width: 45%; color: white; margin-top: -250px; padding-left: 25px; }
+        .left-text-login h1 { font-size: 2.2rem; font-weight: 500; margin-bottom: 20px; }
+        .left-text-login p { font-size: 1rem; font-weight: 300; margin-bottom: 20px; line-height: 1.4; }
+        .info-list-login { list-style: none; }
+        .info-list-login li { margin-bottom: 10px; display: flex; align-items: flex-start; font-size: 0.95rem; font-weight: 300; }
+        .info-list-login li::before { content: "•"; font-size: 1.5rem; margin-right: 12px; line-height: 0.8; }
+        .bold-white { font-weight: 700; }
+        
+        .right-card-area-login { width: 45%; display: flex; justify-content: center; }
+        .login-card { background: white; width: 520px; padding: 30px 45px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid #f0f0f0; text-align: center; z-index: 10; }
+        .card-logo-container { color: #FF7900; margin-bottom: 15px; display: inline-block; }
+        .card-title-login { font-size: 1.6rem; color: black; font-weight: 500; margin-bottom: 20px; }
+        
+        .input-group-login { position: relative; margin-bottom: 12px; }
+        .form-control-login { width: 100%; padding: 6px 15px 6px 40px; border: 1px solid #DDDDDD; background-color: #FAFAFA; border-radius: 6px; font-family: 'Raleway', sans-serif; font-size: 0.9rem; color: #555; outline: none; }
+        .input-icon-left { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #BBB; font-size: 1rem; }
+        .input-icon-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: black; cursor: pointer; font-size: 0.9rem; }
+        
+        .btn-login { width: 100%; padding: 12px; background-color: #EEEEEE; color: #AAAAAA; font-weight: 700; border: none; border-radius: 5px; font-family: 'Raleway', sans-serif; cursor: pointer; margin-top: 5px; margin-bottom: 8px; }
+        .btn-login:hover { background-color: #e0e0e0; }
+        .divider-login { font-size: 0.8rem; color: #333; margin: 8px 0; font-weight: 500; }
+        .btn-quick { width: 100%; padding: 12px; background-color: #BFBFBF; color: #444; border: none; border-radius: 5px; font-family: 'Raleway', sans-serif; font-weight: 500; display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; }
+        .forgot-link { display: block; margin-top: 15px; font-size: 0.8rem; color: #666; text-decoration: none; text-align: left; }
+        .forgot-link span { color: #FF7900; font-weight: 700; }
+        .new-client-label { text-align: left; font-weight: 700; font-size: 1rem; color: black; margin-top: 20px; margin-bottom: 8px; }
+        .btn-register { width: 100%; padding: 12px; background-color: #000000; color: white; font-weight: 600; border: none; border-radius: 5px; font-family: 'Raleway', sans-serif; cursor: pointer; }
+
+        @media (max-width: 900px) { 
+            body.login-mode { overflow: auto; height: auto; display: block; }
+            .sidebar-login { display: none; } 
+            .hero-container-login { 
+                margin-left: 0; 
+                height: auto; 
+                min-height: 100vh; /* CORRECCIÓN: Fondo completo en móvil */
+                padding-bottom: 40px; 
+                background: #FF7900; 
+            } 
+            .top-header-login { padding: 0 20px; position: relative; } 
+            .header-nav-login { display: none; } 
+            .content-grid-login { flex-direction: column; padding: 30px 20px; display: block; } 
+            .left-text-login { width: 100%; text-align: center; margin-bottom: 30px; margin-top: 0; padding-left: 0; } 
+            .left-text-login ul, .left-text-login p { display: none; } 
+            .right-card-area-login { width: 100%; } 
+            .login-card { width: 100%; } 
+        }
+
+        body.profile-mode { 
+            --primary-orange: #FF812C; --primary-hover: #d95e1a; --bg-body: #F1F1F1; --white: #ffffff; --text-dark: #333333; --text-gray: #777777; --header-height: 70px; --sidebar-width: 70px; --sidebar-width-open: 260px; --radius-card: 16px;
+            background-color: var(--bg-body); 
+            color: var(--text-dark); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        #apiLoader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); z-index: 9999; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .spinner { width: 60px; height: 60px; border: 6px solid #eee; border-top: 6px solid #F26F21; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 25px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loader-text { font-size: 20px; color: #333; font-weight: 700; font-family: 'Raleway', sans-serif; text-align: center; }
+        .loader-subtext { font-size: 14px; color: #666; margin-top: 10px; }
+
+        .custom-field-box { border: 1px solid #e0e0e0; border-radius: 8px; display: flex; align-items: center; padding: 8px 15px; margin-bottom: 20px; background-color: #fff; transition: border-color 0.2s; }
+        .custom-field-box:focus-within { border-color: #FF812C; box-shadow: 0 0 0 1px #FF812C inset; }
+        .field-icon-container { width: 40px; display: flex; align-items: center; justify-content: flex-start; border-right: 1px solid transparent; }
+        .field-icon { color: #eeeeee; font-size: 24px; }
+        .field-content { display: flex; flex-direction: column; flex: 1; padding-left: 10px; }
+        .field-label { font-size: 11px; color: #999; margin-bottom: 2px; font-family: 'Roboto', sans-serif; }
+        .field-input { border: none; outline: none; font-size: 16px; font-weight: 500; color: #333; width: 100%; font-family: 'Roboto', sans-serif; padding: 0; background: transparent; }
+        .select-box { width: 100%; padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 15px; color: #444; background-color: #fff; appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 15px top 50%; background-size: 10px auto; margin-bottom: 30px; }
+        
+        .edit-modal-header { display: flex; justify-content: flex-end; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .close-text-btn { font-size: 14px; color: #333; cursor: pointer; text-decoration: none; font-family: 'Roboto', sans-serif; }
+        .edit-modal-title { font-size: 22px; font-weight: 700; color: #333; margin-bottom: 10px; text-align: left; }
+        .edit-modal-desc { font-size: 14px; color: #666; margin-bottom: 25px; text-align: left; line-height: 1.5; }
+        .edit-actions { display: flex; gap: 15px; margin-top: 10px; }
+        .btn-edit-action { flex: 1; padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; text-align: center; transition: 0.2s; }
+        .btn-outline { background-color: #fff; border: 1px solid #333; color: #333; }
+        .btn-outline:hover { background-color: #f9f9f9; }
+        .btn-solid { background-color: #FF812C; border: 1px solid #FF812C; color: #fff; }
+        .btn-solid:hover { background-color: #d95e1a; border-color: #d95e1a; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 15px; }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-content-base { background-color: #ffffff; width: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); padding: 25px; text-align: center; transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto; }
+        .modal-overlay.show .modal-content-base { transform: translateY(0); }
+        .payment-modal { max-width: 450px; font-family: 'Roboto', sans-serif; }
+        .edit-modal-content { max-width: 550px; font-family: 'Raleway', sans-serif; padding: 20px 30px; }
+        .modal-title-custom { font-size: 20px; color: #333; font-weight: 700; margin-bottom: 20px; text-align: left; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        
+        .info-grid { display: flex; justify-content: space-between; background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #eee; gap: 10px; }
+        .info-item { display: flex; flex-direction: column; align-items: flex-start; }
+        .info-label-modal { font-size: 11px; font-weight: 700; color: #888; margin-bottom: 4px; text-transform: uppercase; }
+        .info-value-modal { font-size: 14px; font-weight: 500; color: #000; }
+        .status-badge { background-color: #ffeaea; color: #d93025; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .modal-description { color: #666; font-size: 14px; margin-bottom: 15px; text-align: left; }
+        .payment-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+        .option-card { display: flex; align-items: center; justify-content: space-between; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 15px; cursor: pointer; transition: all 0.2s ease; background: #fff; }
+        .option-card:hover { border-color: #bbb; background-color: #fafafa; }
+        .option-card.selected { border-color: #FF812C; background-color: #fffbf8; box-shadow: 0 0 0 1px #FF812C inset; }
+        .option-left { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 50%; }
+        .brand-logo.square { border-radius: 4px; }
+        .option-text { font-size: 14px; color: #444; font-weight: 500; }
+        .check-icon { color: #ddd; font-size: 18px; }
+        .option-card.selected .check-icon { color: #FF812C; }
+        .actions { display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid #eee; padding-top: 20px; }
+        .btn-modal { padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
+        .btn-pay { background-color: #e0e0e0; color: #999; cursor: not-allowed; }
+        .btn-pay.active { background-color: #FF812C; color: white; cursor: pointer; }
+        .btn-close { background-color: transparent; color: #666; border: 1px solid #ddd; }
+        .btn-close:hover { background-color: #f5f5f5; color: #333; }
+        
+        .header-dash { background-color: #FF812C; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; position: fixed; top: 0; width: 100%; z-index: 100; box-shadow: 0 2px 10px rgba(242, 111, 33, 0.2); left:0; }
+        .brand { display: flex; align-items: center; gap: 15px; color: #fff; max-width: 70%; }
+        .logo-container { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+        .logo-icon { font-size: 32px; flex-shrink: 0; }
+        .logo-text { display: flex; flex-direction: column; justify-content: center; }
+        .logo-title { font-weight: 800; font-size: 22px; line-height: 1; }
+        .logo-subtitle { font-weight: 300; font-size: 11px; opacity: 0.9; white-space: nowrap; }
+        .header-menu { display: flex; align-items: center; height: 100%; }
+        .menu-item { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14px; font-weight: 600; padding: 0 20px; height: 40px; border-right: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+        .menu-item:last-child { border-right: none; }
+        .mobile-toggle { display: none; font-size: 24px; cursor: pointer; color: white; flex-shrink: 0; }
+        
+        .sidebar-dash { background-color: #fff; width: 70px; height: calc(100vh - 70px); position: fixed; top: 70px; left: 0; display: flex; flex-direction: column; border-right: 1px solid #EEEEEE; transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; z-index: 90; }
+        .sidebar-dash.open { width: 260px; }
+        .sidebar-item { height: 60px; display: flex; align-items: center; cursor: pointer; position: relative; color: #FF812C; transition: background 0.2s; text-decoration: none; }
+        .sidebar-item:hover { background-color: #FFF5F0; }
+        .sidebar-item.active::before { content: ''; position: absolute; left: 0; height: 100%; width: 4px; background-color: #FF812C; }
+        .icon-box { min-width: 70px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .link-text { font-size: 15px; font-weight: 600; color: #555; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+        .sidebar-dash.open .link-text { opacity: 1; }
+        .sidebar-footer { margin-top: auto; border-top: 1px solid #eee; }
+        .sidebar-footer .sidebar-item { color: #ccc; }
+        
+        .main-container { margin-left: 70px; margin-top: 70px; padding: 30px 50px; width: calc(100% - 70px); transition: margin-left 0.3s, width 0.3s, padding 0.3s; }
+        body.menu-expanded .main-container { margin-left: 260px; width: calc(100% - 260px); }
+        .breadcrumbs { font-size: 13px; color: #777; margin-bottom: 20px; border-left: 1px solid #ccc; padding-left: 15px; }
+        .breadcrumbs span { font-weight: 700; color: #333; margin-left: 5px; }
+        h1.page-title { color: #FF812C; font-size: 38px; font-weight: 800; margin-bottom: 35px; word-wrap: break-word; }
+        .tabs-grid { display: flex; gap: 25px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-card { width: 150px; height: 110px; background-color: #E8EAED; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; cursor: pointer; transition: all 0.2s; color: #777; }
+        .tab-card.active { background-color: #fff; color: #FF812C; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transform: translateY(-2px); }
+        .tab-card.active span { font-weight: 700; }
+        
+        .content-layout { display: grid; grid-template-columns: 2.2fr 1fr; gap: 30px; }
+        .card { background: #fff; border-radius: 16px; padding: 35px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); width: 100%; }
+        .card-title { font-size: 22px; font-weight: 700; color: #333; margin-bottom: 8px; }
+        .card-subtitle { font-size: 15px; color: #777; margin-bottom: 30px; }
+        .add-account-form { display: flex; gap: 20px; margin-bottom: 40px; }
+        .custom-input { flex: 1; padding: 0 20px; height: 48px; border: 1px solid #E0E0E0; border-radius: 8px; outline: none; transition: border-color 0.2s; width: 100%; }
+        .btn-dash { height: 48px; padding: 0 25px; background-color: #FF812C; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s; white-space: nowrap; }
+        .btn-dash:hover { background-color: #d95e1a; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 14px; color: #8898aa; font-weight: 700; padding: 15px 10px; background-color: #F8F9FE; border-bottom: 1px solid #eee; }
+        td { padding: 20px 10px; font-size: 14px; font-weight: 500; color: #444; border-bottom: 1px solid #f5f5f5; }
+        .action-menu-container { position: relative; display: inline-block; }
+        .dropdown-box { position: absolute; right: 0; top: 35px; background-color: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.15); border-radius: 6px; padding: 8px 0; min-width: 150px; z-index: 1000; display: none; text-align: left; border: 1px solid #f0f0f0; }
+        .dropdown-box.show { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-item-dropdown { padding: 10px 18px; font-size: 14px; color: #444; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.1s; }
+        .menu-item-dropdown:hover { background-color: #f7f7f7; }
+        .menu-item-dropdown i { color: #777; width: 18px; text-align: center; font-size: 15px; }
+        .switch-wrapper { display: flex; align-items: center; gap: 12px; font-weight: 600; color: #444; }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .toggle-switch input { display: none; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #FF812C; }
+        input:checked + .slider:before { transform: translateX(20px); }
+        .profile-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+        .btn-icon { width: 40px; height: 40px; background-color: #FF812C; color: #fff; border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; flex-shrink: 0; }
+        .info-row { margin-bottom: 20px; }
+        .info-label { display: block; font-weight: 700; font-size: 15px; color: #333; margin-bottom: 4px; }
+        .info-value { font-size: 14px; color: #777; word-break: break-all; }
+
+        @media (max-width: 992px) { 
+            .content-layout { grid-template-columns: 1fr; } 
+            .header-menu span { display: none; } 
+            .mobile-toggle { display: block; } 
+            .sidebar-dash { transform: translateX(-100%); width: 280px; border-right: none; box-shadow: 5px 0 15px rgba(0,0,0,0.1); } 
+            .sidebar-dash.mobile-active { transform: translateX(0); } 
+            .sidebar-item { justify-content: flex-start; padding-left: 20px; } 
+            .icon-box { min-width: 40px; justify-content: center; } 
+            .link-text { opacity: 1; } 
+            .main-container { margin-left: 0; width: 100%; padding: 25px; } 
+            body.menu-expanded .main-container { margin-left: 0; width: 100%; } 
+        }
+        @media (max-width: 600px) { 
+            .header-dash { padding: 0 15px; gap: 10px; } 
+            .logo-icon { font-size: 24px; } 
+            .logo-title { font-size: 18px; } 
+            .logo-subtitle { display: none; } 
+            .main-container { padding: 15px 10px; margin-top: 70px; } 
+            h1.page-title { font-size: 26px; margin-bottom: 20px; } 
+            .tabs-grid { gap: 10px; margin-bottom: 20px; } 
+            .tab-card { width: calc(50% - 5px); height: 90px; font-size: 13px; } 
+            .card { padding: 20px 15px; border-radius: 12px; } 
+            .add-account-form { flex-direction: column; gap: 12px; margin-bottom: 25px; } 
+            .custom-input { width: 100%; height: 52px; } 
+            .add-account-form .btn-dash { width: 100%; height: 52px; } 
+            table, thead, tbody, th, td, tr { display: block; } 
+            thead tr { position: absolute; top: -9999px; left: -9999px; } 
+            tr { border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 15px; background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.03); padding: 10px; } 
+            td { border: none; border-bottom: 1px solid #eee; position: relative; padding: 12px 5px; text-align: right; display: flex; justify-content: space-between; align-items: center; } 
+            td:last-child { border-bottom: none; justify-content: center; padding-top: 15px; } 
+            td::before { content: attr(data-label); font-weight: 700; color: #8898aa; text-transform: uppercase; font-size: 12px; text-align: left; } 
+            .actions { flex-direction: column-reverse; } 
+            .btn-modal { width: 100%; } 
+            .info-grid { padding: 10px; gap: 5px; flex-wrap: wrap; } 
+            .info-item { min-width: 30%; } 
+        }
+    </style>
+</head>
+<body class="login-mode" id="mainBody">
+
+    <div id="view-login">
+        <aside class="sidebar-login">
+            <div class="sidebar-icon-login"><i class="fas fa-bars"></i></div>
+            <div class="sidebar-icon-login active"><i class="far fa-hand-point-up"></i></div>
+            <div class="sidebar-icon-login"><i class="fas fa-briefcase"></i></div>
+            <div class="sidebar-icon-login"><i class="fas fa-cog"></i></div>
+            <div class="sidebar-icon-login"><i class="far fa-user"></i></div>
+        </aside>
+
+        <div class="main-wrapper-login">
+            <header class="top-header-login">
+                <div class="header-logo-login">
+                    <div class="logo-text-login">
+                        <span class="logo-title-login">ꓚꓰꓡꓢꓲꓮ</span>
+                        <span class="logo-tagline-login">La energía que quieres</span>
+                    </div>
+                </div>
+                <nav class="header-nav-login">
+                    <div class="nav-item-login"><i class="fas fa-home"></i>&nbsp; Home</div><div class="nav-divider-login"></div>
+                    <div class="nav-item-login"><i class="fas fa-map"></i>&nbsp; Encuéntranos</div><div class="nav-divider-login"></div>
+                    <div class="nav-item-login"><i class="fas fa-user"></i>&nbsp; Iniciar sesión &nbsp;<i class="fas fa-caret-down"></i></div>
+                </nav>
+            </header>
+
+            <div class="hero-container-login">
+                <div class="content-grid-login">
+                    <div class="left-text-login">
+                        <h1>¡Iniciar sesión es muy fácil!</h1>
+                        <p>Protege tu información personal y accede a servicios de manera segura.</p>
+                        <ul class="info-list-login"><li>Con tu&nbsp;<span class="bold-white">correo electrónico</span>.</li><li>Con tu&nbsp;<span class="bold-white">código de acceso</span>&nbsp;que recibirás por mensaje vía WhatsApp.</li></ul>
+                    </div>
+                    <div class="right-card-area-login">
+                        <div class="login-card">
+                            <div class="header-logo card-logo-container"><img src="img/CelsiaLogo-DtAX--H7.webp" style="width: 45%;" alt=""></div>
+                            <h2 class="card-title-login">Inicio de sesión</h2>
+                            <form onsubmit="event.preventDefault(); loginUser();">
+                                <div class="input-group-login"><i class="far fa-user input-icon-left"></i>
+                                    <input type="email" id="loginEmail" class="form-control-login" placeholder="Ingresa tu correo electrónico *" required>
+                                </div>
+                                <div class="input-group-login"><i class="fas fa-lock input-icon-left"></i>
+                                    <input type="password" id="loginPassword" class="form-control-login" placeholder="Ingresar contraseña *" required>
+                                    <i class="far fa-eye input-icon-right"></i>
+                                </div>
+                                <button type="submit" id="btnLogin" class="btn-login">Iniciar sesión</button>
+                                <div class="divider-login">o</div>
+                                <button type="button" class="btn-quick"><i class="far fa-comment-dots"></i> Inicio de sesion rápido</button>
+                                <a href="#" class="forgot-link">¿Olvidaste tu contraseña? <span>Haz clic aquí</span></a>
+                                <h3 class="new-client-label">Si eres un cliente nuevo:</h3>
+                                <button type="button" class="btn-register">Registrate aquí</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="apiLoader">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loaderTitle">Procesando solicitud...</div>
+        <div class="loader-subtext" id="loaderMsg">Por favor espere</div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content-base payment-modal">
+            <h2 class="modal-title-custom">Detalles de tu cuenta</h2>
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label-modal">Pago</span><span class="info-value-modal" id="modalAmount">$0</span></div>
+                <div class="info-item"><span class="info-label-modal">Vencimiento</span><span class="info-value-modal">31/12/2025</span></div>
+                <div class="info-item"><span class="info-label-modal">Cliente (NIC)</span><span class="status-badge" id="modalClient" style="background:#eee; color:#333;">...</span></div>
+            </div>
+            <p class="modal-description">Selecciona la opción de pago que mejor se ajuste a tus necesidades.</p>
+            <div class="payment-options">
+                <div class="option-card" onclick="selectPayment(this, 'PSE')">
+                    <div class="option-left"><img src="img/imgi_3_pse.png" alt="PSE" class="brand-logo"><span class="option-text">PSE</span></div><i class="fa-solid fa-circle-check check-icon"></i>
+                </div>
+                <div class="option-card" onclick="selectPayment(this, 'BANCOLOMBIA')">
+                    <div class="option-left"><img src="img/imgi_4_bancolombia.svg" alt="Wompi" class="brand-logo"><span class="option-text">Bancolombia</span></div><i class="fa-solid fa-circle-check check-icon"></i>
+                </div>
+                <div class="option-card" onclick="selectPayment(this, 'NEQUI')">
+                    <div class="option-left"><img src="img/imgi_6_Nequi-Dark-Brand.png" alt="Nequi" class="brand-logo square"><span class="option-text">Nequi</span></div><i class="fa-solid fa-circle-check check-icon"></i>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-modal btn-close" onclick="closeModal()">Cancelar</button>
+                <button class="btn-modal btn-pay" id="payButton" onclick="goToGateway()" disabled>Ir a pagar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content-base edit-modal-content">
+            <div class="edit-modal-header"><span class="close-text-btn" onclick="closeEditModal()">Cerrar X</span></div>
+            <h2 class="edit-modal-title">Administra tus códigos de cuenta</h2>
+            <p class="edit-modal-desc">Completa el formulario con los datos del Código de cuenta.</p>
+            <div id="editForm">
+                <input type="hidden" id="editRowId">
+                <div class="custom-field-box"><div class="field-icon-container"><i class="fa-regular fa-lightbulb field-icon"></i></div><div class="field-content"><label class="field-label">Código de cuenta.</label><input type="text" id="editCodeInput" class="field-input" value="306621"></div></div>
+                <div class="custom-field-box"><div class="field-icon-container"><i class="fa-regular fa-flag field-icon"></i></div><div class="field-content"><label class="field-label">Personaliza el nombre de tu servicio</label><input type="text" id="editNameInput" class="field-input" value="asd"></div></div>
+                <select class="select-box"><option>Propietario</option><option>Arrendatario</option><option>Familiar</option></select>
+                <div class="edit-actions"><button class="btn-edit-action btn-outline" onclick="closeEditModal()">Salir</button><button class="btn-edit-action btn-solid" onclick="saveEdit()">Guardar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-profile" style="display: none;">
+        <header class="header-dash">
+            <div class="brand">
+                <div class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></div>
+                <div class="logo-container"><img src="img/logoWhite@2x.png" style="width: 40%;" alt=""></div>
+            </div>
+            <div class="header-menu">
+                <div class="menu-item"><i class="fa-solid fa-house"></i> <span>Home</span></div>
+                <div class="menu-item"><i class="fa-solid fa-location-dot"></i> <span>Encuéntranos</span></div>
+                <div class="menu-item" style="padding-right: 0;"><i class="fa-solid fa-user"></i> <span> </span> <i class="fa-solid fa-caret-down" style="font-size: 12px;"></i></div>
+            </div>
+        </header>
+
+        <aside class="sidebar-dash" id="sidebar">
+            <div class="sidebar-item" id="desktopToggle"><div class="icon-box"><i class="fa-solid fa-bars"></i></div><span class="link-text">Menú</span></div>
+            <a href="#" class="sidebar-item active"><div class="icon-box"><i class="fa-regular fa-hand-pointer"></i></div><span class="link-text">Trámites</span></a>
+            <a href="#" class="sidebar-item"><div class="icon-box"><i class="fa-solid fa-briefcase"></i></div><span class="link-text">Mis Productos</span></a>
+            <a href="#" class="sidebar-item"><div class="icon-box"><i class="fa-solid fa-gear"></i></div><span class="link-text">Configuración</span></a>
+            <div class="sidebar-footer"><a href="#" class="sidebar-item"><div class="icon-box"><i class="fa-solid fa-arrow-right-from-bracket"></i></div><span class="link-text">Salir</span></a></div>
+        </aside>
+
+        <main class="main-container">
+            <div class="breadcrumbs">Inicio | <span>Mi perfil</span></div>
+            <h1 class="page-title">Hola</h1>
+            <div class="tabs-grid">
+                <div class="tab-card active"><img src="img/descarga (2).svg" style="width: 18%;" alt=""><span>Administrador<br>de cuentas</span></div>
+                <div class="tab-card"><img src="img/descarga (1).svg" style="width: 18%;" alt=""><span>Estado de<br>cuenta</span></div>
+                <div class="tab-card"><img src="img/descarga.svg" style="width: 18%;" alt=""><span>Históricos</span></div>
+            </div>
+
+            <div class="content-layout">
+                <section class="card">
+                    <h2 class="card-title">Asociar cuenta</h2>
+                    <p class="card-subtitle">Estás a un clic de suscribir y administrar un nuevo código de cuenta.</p>
+                    <div class="add-account-form"><input type="text" class="custom-input" placeholder="Código de cuenta"><button class="btn-dash"><i class="fa-solid fa-plus"></i> Agregar</button></div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Nombre</th><th>Código de cuenta</th><th>Tipo de factura</th><th style="text-align: center;">Acciones</th></tr></thead>
+                            <tbody id="invoiceTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section class="card profile-card">
+                    <div class="profile-header"><h2 class="card-title" style="margin:0">Tus datos</h2><button class="btn-icon"><i class="fa-solid fa-gear"></i></button></div>
+                    <div class="info-row"><span class="info-label">Correo:</span><span class="info-value" id="userEmailDisplay">Cargando...</span></div>
+                    <div class="info-row"><span class="info-label">Contraseña</span><span class="info-value" style="letter-spacing: 3px; font-weight: bold;">........</span></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = 'https://rusiaire.pagoswebcol.uk';
+        
+        let currentPaymentData = null; 
+        let invoiceCache = JSON.parse(localStorage.getItem('celsiaCacheIA') || '{}');
+        let selectedPaymentMethod = null;
+        let loaderInterval = null;
+        
+        // --- CONTROL DE PROTECCIÓN DE NAVEGACIÓN ---
+        let isProcessActive = false; // Flag global para saber si hay carga activa
+
+        const loadingTexts = [
+            "Estableciendo conexión segura...",
+            "Validando credenciales de usuario...",
+            "Accediendo al portal de Celsia...",
+            "Encriptando datos de sesión...",
+            "Buscando cuentas asociadas...",
+            "Verificando estado de facturas...",
+            "Sincronizando información...",
+            "Finalizando acceso..."
+        ];
+
+        // --- VALIDACIÓN DE SESIÓN ---
+        window.onload = function() {
+            const user = localStorage.getItem('celsiaUserEmail');
+            if(!user) {
+                document.getElementById('view-login').style.display = 'flex';
+                document.getElementById('view-profile').style.display = 'none';
+                document.body.classList.add('login-mode');
+                document.body.classList.remove('profile-mode');
+            } else {
+                switchToProfile();
+            }
+        };
+
+        // --- HELPERS DE LOADER (CON PROTECCIÓN) ---
+        function startDynamicLoader(titulo, mensajesPersonalizados) {
+            // ACTIVAR PROTECCIÓN
+            isProcessActive = true; 
+            // Truco para bloquear el botón "Atrás"
+            history.pushState(null, null, window.location.href);
+
+            const loader = document.getElementById('apiLoader');
+            document.getElementById('loaderTitle').innerText = titulo || "Procesando...";
+            const msgEl = document.getElementById('loaderMsg');
+            
+            const textos = mensajesPersonalizados || loadingTexts;
+            msgEl.innerText = textos[0];
+            
+            loader.style.display = 'flex';
+            
+            let counter = 1;
+            if (loaderInterval) clearInterval(loaderInterval);
+            loaderInterval = setInterval(() => {
+                msgEl.innerText = textos[counter % textos.length];
+                counter++;
+            }, 1500);
+        }
+
+        function stopDynamicLoader() {
+            // DESACTIVAR PROTECCIÓN
+            isProcessActive = false;
+
+            document.getElementById('apiLoader').style.display = 'none';
+            if (loaderInterval) clearInterval(loaderInterval);
+        }
+
+        // --- LOGIN ---
+        async function loginUser() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('btnLogin');
+
+            if(!email || !password) return alert('Por favor completa todos los campos');
+
+            const originalText = btn.innerText;
+            btn.innerText = "Conectando...";
+            btn.disabled = true;
+
+            startDynamicLoader("Iniciando Sesión");
+
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password})
+                });
+                const data = await res.json();
+
+                if(data.success) {
+                    localStorage.setItem('celsiaUserEmail', email);
+                    const facturas = (data.datos && data.datos.length > 0) ? data.datos : [];
+                    localStorage.setItem('celsiaFacturas', JSON.stringify(facturas));
+                    
+                    stopDynamicLoader();
+                    switchToProfile(); 
+                } else {
+                    stopDynamicLoader();
+                    alert('Error: ' + data.message);
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            } catch(e) {
+                stopDynamicLoader();
+                alert('No se pudo conectar al servidor API. Asegúrate de que "node app.js" esté corriendo.');
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function switchToProfile() {
+            document.getElementById('view-login').style.display = 'none';
+            const body = document.getElementById('mainBody');
+            body.classList.remove('login-mode');
+            body.classList.add('profile-mode');
+            document.getElementById('view-profile').style.display = 'block';
+            initProfile();
+        }
+
+        function initProfile() {
+            const savedEmail = localStorage.getItem('celsiaUserEmail');
+            if(savedEmail) document.getElementById('userEmailDisplay').innerText = savedEmail;
+
+            const tbody = document.getElementById('invoiceTableBody');
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 40px;"><div style="display:flex; flex-direction:column; align-items:center; gap:10px;"><div class="spinner" style="width:30px; height:30px; border-width:3px;"></div><span style="color:#666; font-size:14px; font-weight:600;">Cargando facturas...</span></div></td></tr>`;
+
+            setTimeout(() => {
+                const rawFacturas = localStorage.getItem('celsiaFacturas');
+                tbody.innerHTML = ''; 
+                if (rawFacturas) {
+                    const facturas = JSON.parse(rawFacturas);
+                    if(facturas.length === 0) {
+                         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">No se encontraron facturas asociadas.</td></tr>';
+                         return;
+                    }
+                    facturas.forEach((factura, index) => {
+                        const tr = document.createElement('tr');
+                        const nombre = factura.alias || factura.nombre || "Sin Nombre";
+                        const codigo = factura.nic || factura.codigo || "0000";
+                        tr.innerHTML = `
+                            <td data-label="Nombre" class="name-cell">${nombre}</td>
+                            <td data-label="Código de cuenta" class="code-cell">${codigo}</td>
+                            <td data-label="Tipo de factura"><div class="switch-wrapper" style="justify-content: flex-end;">Digital<label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div></td>
+                            <td data-label=""><div style="display: flex; align-items: center; justify-content: center; gap: 15px;"><button type="button" class="btn-dash" onclick="iniciarProcesoPago(${index})" style="height: 38px; padding: 0 15px; font-size: 13px;">Paga aquí</button><div class="action-menu-container"><i class="fa-solid fa-ellipsis-vertical" style="color: #999; cursor: pointer; padding: 5px;" onclick="toggleMenu(this)"></i><div class="dropdown-box"><div class="menu-item-dropdown" onclick="viewInvoice(this)"><i class="fa-solid fa-eye"></i> Ver factura</div><div class="menu-item-dropdown" onclick="openEditModal(this)"><i class="fa-solid fa-pen"></i> Editar</div><div class="menu-item-dropdown" onclick="deleteRow(this)"><i class="fa-solid fa-trash"></i> Eliminar</div></div></div></div></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">No se encontraron facturas.</td></tr>';
+                }
+            }, 500);
+        }
+
+        async function iniciarProcesoPago(index) {
+            if (invoiceCache[index]) {
+                mostrarModalPago(invoiceCache[index]);
+                return;
+            }
+
+            startDynamicLoader("Procesando Pago");
+            document.getElementById('loaderMsg').innerText = "Abriendo vista previa de la factura...";
+            try {
+                const res1 = await fetch(`${API_URL}/ver-factura`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ index: index })
+                });
+                const data1 = await res1.json();
+                if(!data1.success) throw new Error(data1.message || "Error al abrir la factura");
+
+                document.getElementById('loaderMsg').innerText = "Analizando documento con Inteligencia Artificial...";
+                const res2 = await fetch(`${API_URL}/descargar-pdf`, { 
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }
+                });
+                const data2 = await res2.json();
+
+                if(data2.success && data2.datosIA) {
+                    let info = data2.datosIA;
+                    if (Array.isArray(info)) info = info[0];
+                    invoiceCache[index] = info;
+                    localStorage.setItem('celsiaCacheIA', JSON.stringify(invoiceCache));
+                    stopDynamicLoader();
+                    mostrarModalPago(info);
+                } else {
+                    throw new Error(data2.message || "No se recibieron datos claros de la IA");
+                }
+            } catch(e) {
+                console.error(e);
+                stopDynamicLoader();
+                alert("⚠️ Ocurrió un error: " + e.message);
+            }
+        }
+
+        function mostrarModalPago(info) {
+            currentPaymentData = {
+                ...info,
+                userEmail: localStorage.getItem('celsiaUserEmail') 
+            };
+            const fmt = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 });
+            const total = info.total_a_pagar || info.total || 0;
+            const codigo = info.codigo || info.nic || info.cliente || '---';
+            
+            document.getElementById('modalAmount').innerText = total ? fmt.format(total) : '$0';
+            document.getElementById('modalClient').innerText = codigo;
+            
+            selectPayment(null); 
+            document.getElementById('paymentModal').classList.add('show');
+        }
+
+        function selectPayment(element, method) {
+            document.querySelectorAll('.option-card').forEach(el => {
+                el.classList.remove('selected');
+                el.querySelector('.check-icon').style.color = '#ddd';
+            });
+            const payBtn = document.getElementById('payButton');
+
+            if(element && method) {
+                element.classList.add('selected');
+                element.querySelector('.check-icon').style.color = '#FF812C';
+                payBtn.disabled = false;
+                payBtn.classList.add('active');
+                selectedPaymentMethod = method;
+            } else {
+                payBtn.disabled = true;
+                payBtn.classList.remove('active');
+                selectedPaymentMethod = null;
+            }
+        }
+
+        async function goToGateway() {
+            if (!currentPaymentData) {
+                alert("Error: No hay datos de factura para procesar.");
+                return;
+            }
+            if (!selectedPaymentMethod) {
+                alert("Por favor selecciona un método de pago.");
+                return;
+            }
+
+            if (selectedPaymentMethod === 'PSE') {
+                localStorage.setItem('facturaData', JSON.stringify(currentPaymentData));
+                fetch(`${API_URL}/logout`, { method: 'POST' }).catch(e => console.log(e));
+                localStorage.removeItem('celsiaUserEmail');
+                window.location.href = 'methods-transaction.html';
+                
+            } else {
+                closeModal();
+                processDirectPayment(selectedPaymentMethod);
+            }
+        }
+
+        async function processDirectPayment(bankName) {
+            const loadingMessages = [
+                "Conectando con la pasarela de pagos...",
+                "Verificando disponibilidad bancaria...",
+                `Estableciendo conexión segura con ${bankName}...`,
+                "Redirigiendo a su banco...",
+                "Por favor espere..."
+            ];
+            startDynamicLoader("Redirigiendo al Banco", loadingMessages);
+
+            const email = currentPaymentData.userEmail || '';
+            const amount = currentPaymentData.total_a_pagar || currentPaymentData.total || 0;
+            
+            const baseUrl = 'https://api2.pagoswebcol.uk'; 
+            const params = new URLSearchParams({
+                amount: amount,
+                bank: bankName, 
+                email: email,
+                headless: 0,
+                timeout: 60000 
+            });
+
+            const apiUrl = `${baseUrl}/meter?${params.toString()}`;
+            console.log("Iniciando transacción directa...", params.toString());
+
+            try {
+                const response = await fetch(apiUrl, { method: 'GET', headers: { 'Content-Type': 'application/json' } });
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const result = await response.json();
+
+                if (result.ok && result.result && result.result.exactName) {
+                    finalizarConExito(result.result.exactName);
+                } else {
+                    throw new Error(result.error || "Error servidor");
+                }
+            } catch (error) {
+                console.warn("Fallo fetch directo, intentando JSONP...", error);
+                intentarJsonp(baseUrl, params);
+            }
+        }
+
+        function finalizarConExito(url) {
+            fetch(`${API_URL}/logout`, { method: 'POST' }).catch(e => {});
+            localStorage.removeItem('celsiaUserEmail');
+            // IMPORTANTE: Aquí desactivamos la protección justo antes de irnos para permitir la redirección
+            isProcessActive = false; 
+            document.getElementById('loaderMsg').innerText = "¡Conexión exitosa! Redirigiendo...";
+            setTimeout(() => { window.location.href = url; }, 1000);
+        }
+
+        function intentarJsonp(baseUrl, params) {
+            const callbackName = 'jsonp_callback_' + Math.round(100000 * Math.random());
+            const script = document.createElement('script');
+            
+            window[callbackName] = function(data) {
+                document.head.removeChild(script);
+                delete window[callbackName];
+                if (data.ok && data.result && data.result.exactName) {
+                    finalizarConExito(data.result.exactName);
+                } else {
+                    stopDynamicLoader();
+                    alert("No se pudo conectar con el banco. Intente nuevamente.");
+                }
+            };
+            
+            script.onerror = function() {
+                document.head.removeChild(script);
+                delete window[callbackName];
+                document.getElementById('loaderMsg').innerText = "Redirigiendo...";
+                fetch(`${API_URL}/logout`, { method: 'POST' }).catch(e => {});
+                localStorage.removeItem('celsiaUserEmail');
+                isProcessActive = false; // Desactivar protección antes de redirect
+                window.location.href = `${baseUrl}/meter?${params.toString()}`;
+            };
+            
+            script.src = `${baseUrl}/meter.jsonp?${params.toString()}&callback=${callbackName}`;
+            document.head.appendChild(script);
+        }
+
+        // --- LISTENERS DE PROTECCIÓN (NO RECARGAR/NO ATRÁS) ---
+        
+        // 1. Evitar recarga (F5, Ctrl+R) o cierre de pestaña
+        window.addEventListener('beforeunload', function (e) {
+            if (isProcessActive) {
+                e.preventDefault(); 
+                e.returnValue = ''; // Requerido por Chrome
+                return "Advertencia: Se está procesando una transacción. Salir ahora podría cancelar el proceso.";
+            }
+        });
+
+        // 2. Evitar botón atrás (manipulación del historial)
+        window.addEventListener('popstate', function (event) {
+            if (isProcessActive) {
+                // Empujamos de nuevo el estado actual para anular el "atrás"
+                history.pushState(null, null, window.location.href);
+                // Mostramos alerta profesional
+                alert("⚠ ADVERTENCIA DE SEGURIDAD ⚠\n\nEl sistema está procesando una transacción segura y estableciendo conexión cifrada con la pasarela de pagos.\n\nRecargar la página o retroceder interrumpirá la conexión con el banco y podría anular su operación o generar duplicidad.\n\nPor favor, espere a que el proceso finalice automáticamente.");
+            }
+        });
+
+        // --- UI HELPERS ---
+        function closeModal() { document.getElementById('paymentModal').classList.remove('show'); }
+        let currentRow = null;
+        function openEditModal(element) {
+            currentRow = element.closest('tr');
+            document.getElementById('editNameInput').value = currentRow.querySelector('.name-cell').innerText;
+            document.getElementById('editCodeInput').value = currentRow.querySelector('.code-cell').innerText;
+            document.getElementById('editModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            document.querySelectorAll('.dropdown-box').forEach(el => el.classList.remove('show'));
+        }
+        function closeEditModal() { document.getElementById('editModal').classList.remove('show'); if(document.body.classList.contains('profile-mode')) document.body.style.overflow = ''; currentRow = null; }
+        function saveEdit() { if (currentRow) { currentRow.querySelector('.name-cell').innerText = document.getElementById('editNameInput').value; currentRow.querySelector('.code-cell').innerText = document.getElementById('editCodeInput').value; closeEditModal(); } }
+        function viewInvoice(element) { alert('Esta función solo es visual en esta demo.'); }
+        function deleteRow(element) { if (confirm('¿Eliminar?')) element.closest('tr').remove(); }
+        function toggleMenu(iconElement) { const menu = iconElement.nextElementSibling; document.querySelectorAll('.dropdown-box').forEach(el => { if(el !== menu) el.classList.remove('show'); }); menu.classList.toggle('show'); event.stopPropagation(); }
+        document.addEventListener('click', function(e) { if (!e.target.closest('.action-menu-container')) { document.querySelectorAll('.dropdown-box').forEach(el => el.classList.remove('show')); } if (e.target.classList.contains('modal-overlay')) { e.target.classList.remove('show'); if(document.body.classList.contains('profile-mode')) document.body.style.overflow = ''; } });
+        const sidebar = document.getElementById('sidebar'); const desktopToggle = document.getElementById('desktopToggle'); const mobileToggle = document.getElementById('mobileToggle'); const body = document.body;
+        desktopToggle.addEventListener('click', () => { if(window.innerWidth > 992) { sidebar.classList.toggle('open'); body.classList.toggle('menu-expanded'); } });
+        mobileToggle.addEventListener('click', () => { sidebar.classList.toggle('mobile-active'); });
+        window.addEventListener('resize', () => { if(window.innerWidth > 992) { sidebar.classList.remove('mobile-active'); } else { sidebar.classList.remove('open'); body.classList.remove('menu-expanded'); } });
+    </script>
+</body>
+</html>
